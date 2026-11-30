@@ -1,102 +1,63 @@
 # HANDOFF — Estado do projeto A3 Banco de Dados (Montagem de PC)
 
-Documento de retomada. Resume o que está pronto, o que falta e como rodar.
-Atualizado ao fim da sessão de scaffolding da API.
+Documento de retomada. Atualizado em 29/11/2026 (noite), após integrar a entrega do Bernardo
+e validar banco + API + site de ponta a ponta.
 
 ---
 
-## ⭐ COMECE AQUI (próxima tarefa, uma só)
+## ⭐ COMECE AQUI
 
-**O objetivo imediato é RODAR E VALIDAR A API** (`api/`), nada além disso:
+Tudo validado no dia 29/11. O que falta é **entregar**:
 
-```powershell
-py -m pip install -r requirements.txt
-# criar o .env com DATABASE_URL (use .env.example como molde)
-py -m uvicorn api.main:app --reload   # abrir http://localhost:8000/docs
-py -m pytest -v
-```
+1. **PowerPoint** da apresentação (exigido no enunciado).
+2. **Enviar no Classroom** (prazo 29/11 23:59 — só 1 integrante envia): relatório `.docx`,
+   `database/script_completo.sql`, collection `docs/A3-Montagem-de-PC.postman_collection.json`,
+   código-fonte (`api/`, `site/`, `tests/`, `database/`) e o PowerPoint. **Nunca** incluir o `.env`.
+3. Apresentação em 01/12 (15–20 min). O professor pode pedir **alteração no código ao vivo**:
+   todos precisam entender `api/rotas_factory.py`, `api/erros.py`, as consultas e o `site/src/lib/`.
 
-**NÃO** trabalhar no site React agora. O site (`site/`) é responsabilidade do **Bernardo**,
-é React+Vite, **está só na máquina dele** (não existe neste repositório) e virá depois numa
-branch. Ignore qualquer menção a `site/` no README até a API estar validada.
-
-Ordem das pendências está na §4. Faça a #1 (rodar a API) primeiro.
-
----
-
-## 1. O que já está PRONTO (no repositório)
+## 1. O que está PRONTO (validado em 29/11)
 
 | Camada | Arquivo(s) | Status |
 |---|---|---|
-| **DDL** | `database/schema.sql` | ✅ 13 tabelas, PK/FK/UNIQUE/CHECK, `ALTER TABLE`, índices, RLS ligada |
-| **DML** | `database/seed.sql` | ✅ carga reproduzível: 9 categorias, 14 marcas, 1 loja, 5 plataformas, 7 produtos (c/ specs 1–1 de RAM/CPU/GPU), compatibilidade, 2 usuários, build "PC Gamer 2000", histórico de preços |
-| **DQL** | `database/consultas.sql` | ✅ 5 consultas (relatório de build, total, histórico de preço, compatíveis, ranking de marcas) |
-| **API** | `api/` | ✅ FastAPI com CRUD das 13 tabelas + 7 relatórios. **Ainda não executada** (ver §3) |
-| **Testes** | `tests/test_api.py` | ✅ escritos (CRUD, 404, 422, 409, relatórios) |
-| **Relatório** | `Relatorio_A3_Monte_seu_PC.docx` | ✅ (do Bernardo) |
+| **DDL** | `database/schema.sql` | ✅ 14 tabelas (inclui `tb_fonte`), PK/FK/UNIQUE/CHECK, 2× `ALTER TABLE`, 3 índices, RLS |
+| **DML** | `database/seed.sql` | ✅ 9 categorias, 16 marcas, 3 lojas, 5 plataformas, 3 usuários, 21 produtos, 8 coletas, 3 builds/17 itens, UPDATE e DELETE |
+| **DQL** | `database/consultas.sql` | ✅ 7 consultas (período, peças da build, compatibilidade, plataforma, histórico, marcas, nunca usados) |
+| **Script único** | `database/script_completo.sql` | ✅ schema+seed+consultas; **executado no Supabase em 29/11** (apaga e recria) |
+| **API** | `api/` | ✅ 78 operações, todas respondendo 200 contra o banco real |
+| **Testes** | `tests/test_api.py` | ✅ 4 passed (`py -m pytest -v`) |
+| **Protótipo** | `site/` | ✅ testado no navegador: Montar PC (3D + avisos de compatibilidade), Relatórios, Administração (CRUD) |
+| **DER** | `docs/der-conceitual.png`, `docs/der-logico.png`, `docs/der.md` | ✅ |
+| **Collection** | `docs/A3-Montagem-de-PC.postman_collection.json` | ✅ |
+| **Relatório** | `Relatorio_A3_Monte_seu_PC.docx` | ✅ bate com o código. Ajustes menores: atualizar o sumário no Word e pôr o link do modelo 3D nas referências |
 
-### Estrutura da API (`api/`)
-- `db.py` — conexão psycopg2 + helpers `query` / `exec_write` (lê `DATABASE_URL` do `.env`).
-- `repo.py` — CRUD genérico (listar/obter/criar/atualizar/excluir).
-- `modelos.py` — validação Pydantic por recurso.
-- `rotas_factory.py` — gera CRUD das tabelas de chave simples; traduz erros (404/409).
-- `rotas_especiais.py` — subtipos (`/memorias`, `/processadores`, `/placas-video`) e
-  associativas de PK composta (`/compatibilidades`, `/itens-build`).
-- `relatorios.py` — `/relatorios/catalogo`, `/build/{id}`, `/builds-periodo`,
-  `/compativeis/{socket}`, `/compatibilidade-builds`, `/historico-precos`, `/marcas`.
-- `main.py` — monta tudo + CORS liberado p/ `localhost:5173` e `localhost:3000`.
+Origem: o backend/site completos vieram do `A3-banco-de-dados-entrega.zip` do Bernardo (commit
+`7039346`, apagado depois) + `site.zip` mais novo (tela de Relatórios). A API menor que existia na
+`main` (commit `fc5e2db`) foi substituída por esta, que é a que o relatório descreve.
+Mudança feita na integração: a tela `Relatorios.js` não estava ligada ao menu — ligada em `site/src/App.js`.
 
-Os nomes das rotas seguem o contrato descrito no `README.md` (o site React consome esses).
-
-## 2. Banco de dados (Supabase)
-
-- Projeto Supabase ref: `hgzrpvnxuqeanlilidod`.
-- Estado atual: **13 tabelas, 7 produtos** (RLS ligada, sem policies ainda).
-- Para recriar do zero: rode `database/schema.sql` e depois `database/seed.sql` no SQL Editor.
-  (Se o banco for apagado, é assim que se restaura tudo.)
-
-## 3. COMO RODAR A API (passo que falta validar)
-
-Precisa de Python instalado. No Windows, se `pip`/`python` não forem reconhecidos, use `py -m`:
+## 2. COMO RODAR (3 terminais/abas)
 
 ```powershell
+# 1) uma vez: dependências
 py -m pip install -r requirements.txt
+cd site; npm install; cd ..
 
-# crie um arquivo .env nesta pasta (NÃO comite — está no .gitignore) com:
+# 2) .env na raiz (NÃO comitar) — molde em .env.example:
 # DATABASE_URL=postgresql://postgres.hgzrpvnxuqeanlilidod:<SENHA>@aws-0-us-west-2.pooler.supabase.com:5432/postgres
-# (a <SENHA> é a do banco — Supabase > Settings > Database. Use o .env.example como molde.)
 
+# 3) API  -> http://localhost:8000/docs
 py -m uvicorn api.main:app --reload
+
+# 4) site -> http://localhost:5173
+cd site; npm run dev
 ```
 
-- API em `http://localhost:8000`; Swagger (testar rotas no navegador) em `http://localhost:8000/docs`.
-- Testes: `py -m pytest -v` (precisa do `.env` e do schema+seed aplicados).
+Para voltar o banco ao estado inicial: rodar `database/script_completo.sql` no SQL Editor do Supabase.
 
-Se der erro ao subir, copie a mensagem — provavelmente é import faltando (`py -m pip install ...`)
-ou `DATABASE_URL` ausente/errado.
+## 3. ⚠️ SEGURANÇA
 
-## 4. O que ainda FALTA
-
-1. **Rodar e validar a API** (§3) — é o próximo passo imediato.
-2. **Bernardo subir o site React + DER (`docs/der.png`) + collection** — idealmente numa
-   **branch** (não direto na `main`), pra revisar e integrar sem conflito.
-3. **Exportar a collection** da API: com a API no ar, importar `http://localhost:8000/openapi.json`
-   no Postman/Insomnia (ou usar a collection que o Bernardo já tiver).
-4. **PowerPoint** da apresentação (01/12).
-
-## 5. ⚠️ SEGURANÇA — ler
-
-- O `.env` com a **senha do banco** foi commitado por engano num commit antigo e **continua
-  visível no histórico** do repositório público, mesmo tendo sido removido da versão atual.
-- O grupo optou por **não trocar a senha** por ora (risco aceito: alguém com a senha pode
-  apagar o banco — mas o `seed.sql` restaura tudo).
-- **Recomendação:** trocar a senha do banco (Supabase > Settings > Database > Reset database
-  password) **antes da apresentação (01/12)** — leva 30s e fecha o buraco. Depois de trocar,
-  atualize o `.env` local (e avise o Bernardo pra atualizar o dele).
-- Regra geral: **nunca** commitar `.env` nem colar senhas/chaves em chat. Subir sempre por
-  arquivos/pastas (nunca `.zip`) e nunca incluir o `.env`.
-
-## 6. Histórico recente do repo
-
-`fc5e2db` API FastAPI · `852577e` merge + remove .env · `887f989` seed+consultas ·
-`eb4eb72` seed (cadeia N–N) · `962cf8b` DDL + RLS.
+- A senha do banco foi commitada por engano num commit antigo e **continua no histórico** do repo
+  público. Recomendação: trocar (Supabase > Settings > Database > Reset password) **antes de 01/12**
+  e atualizar o `.env` de quem for apresentar. Se alguém apagar o banco, o `script_completo.sql` restaura.
+- Nunca commitar `.env` nem colar senhas em chat. Subir arquivos/pastas, nunca `.zip`.

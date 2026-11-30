@@ -1,0 +1,1666 @@
+{
+  "info": {
+    "name": "A3 Banco de Dados — API Montagem de PC",
+    "description": "Rotas CRUD (GET/POST/PUT/DELETE) de todas as tabelas e relatórios. Rode a API com: uvicorn api.main:app --reload",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "marcas",
+      "item": [
+        {
+          "name": "GET /marcas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/marcas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "marcas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /marcas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/marcas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "marcas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Exemplo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /marcas/{item_id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/marcas/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "marcas",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT /marcas/{item_id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/marcas/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "marcas",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Exemplo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /marcas/{item_id}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/marcas/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "marcas",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "categorias",
+      "item": [
+        {
+          "name": "GET /categorias",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/categorias",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "categorias"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /categorias",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/categorias",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "categorias"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Exemplo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /categorias/{item_id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/categorias/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "categorias",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT /categorias/{item_id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/categorias/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "categorias",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Exemplo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /categorias/{item_id}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/categorias/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "categorias",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "produtos",
+      "item": [
+        {
+          "name": "GET /produtos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/produtos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "produtos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /produtos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/produtos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "produtos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Exemplo\",\n  \"preco\": 199.9,\n  \"link\": \"texto\",\n  \"origem\": \"ficticio\",\n  \"id_categoria\": 1,\n  \"id_marca\": 1,\n  \"ativo\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /produtos/{item_id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/produtos/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "produtos",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT /produtos/{item_id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/produtos/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "produtos",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Exemplo\",\n  \"preco\": 199.9,\n  \"link\": \"texto\",\n  \"origem\": \"ficticio\",\n  \"id_categoria\": 1,\n  \"id_marca\": 1,\n  \"ativo\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /produtos/{item_id}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/produtos/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "produtos",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "memorias",
+      "item": [
+        {
+          "name": "GET /memorias",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/memorias",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "memorias"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /memorias",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/memorias",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "memorias"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_produto\": 1,\n  \"capacidade_gb\": 1,\n  \"frequencia_mhz\": 1,\n  \"tipo_ddr\": \"DDR4\",\n  \"para_notebook\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /memorias/{item_id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/memorias/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "memorias",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT /memorias/{item_id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/memorias/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "memorias",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"capacidade_gb\": 1,\n  \"frequencia_mhz\": 1,\n  \"tipo_ddr\": \"DDR4\",\n  \"para_notebook\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /memorias/{item_id}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/memorias/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "memorias",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "processadores",
+      "item": [
+        {
+          "name": "GET /processadores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/processadores",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "processadores"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /processadores",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/processadores",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "processadores"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_produto\": 1,\n  \"socket\": \"AM4\",\n  \"nucleos\": 1,\n  \"clock_ghz\": 1,\n  \"tdp_watts\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /processadores/{item_id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/processadores/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "processadores",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT /processadores/{item_id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/processadores/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "processadores",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"socket\": \"AM4\",\n  \"nucleos\": 1,\n  \"clock_ghz\": 1,\n  \"tdp_watts\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /processadores/{item_id}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/processadores/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "processadores",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "placas-video",
+      "item": [
+        {
+          "name": "GET /placas-video",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/placas-video",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "placas-video"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /placas-video",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/placas-video",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "placas-video"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_produto\": 1,\n  \"vram_gb\": 1,\n  \"tdp_watts\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /placas-video/{item_id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/placas-video/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "placas-video",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT /placas-video/{item_id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/placas-video/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "placas-video",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vram_gb\": 1,\n  \"tdp_watts\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /placas-video/{item_id}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/placas-video/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "placas-video",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "fontes",
+      "item": [
+        {
+          "name": "GET /fontes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/fontes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fontes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /fontes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/fontes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fontes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_produto\": 1,\n  \"potencia_watts\": 650,\n  \"certificacao\": \"80 Plus Bronze\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /fontes/{item_id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/fontes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fontes",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT /fontes/{item_id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/fontes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fontes",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"potencia_watts\": 650,\n  \"certificacao\": \"80 Plus Bronze\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /fontes/{item_id}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/fontes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fontes",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "plataformas",
+      "item": [
+        {
+          "name": "GET /plataformas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/plataformas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "plataformas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /plataformas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/plataformas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "plataformas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Exemplo\",\n  \"socket\": \"AM4\",\n  \"tipo_ram\": \"DDR4\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /plataformas/{item_id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/plataformas/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "plataformas",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT /plataformas/{item_id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/plataformas/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "plataformas",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Exemplo\",\n  \"socket\": \"AM4\",\n  \"tipo_ram\": \"DDR4\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /plataformas/{item_id}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/plataformas/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "plataformas",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "lojas",
+      "item": [
+        {
+          "name": "GET /lojas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/lojas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "lojas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /lojas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/lojas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "lojas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Exemplo\",\n  \"url\": \"https://exemplo.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /lojas/{item_id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/lojas/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "lojas",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT /lojas/{item_id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/lojas/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "lojas",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Exemplo\",\n  \"url\": \"https://exemplo.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /lojas/{item_id}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/lojas/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "lojas",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "coletas",
+      "item": [
+        {
+          "name": "GET /coletas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/coletas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "coletas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /coletas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/coletas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "coletas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_produto\": 1,\n  \"id_loja\": 1,\n  \"preco\": 199.9\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /coletas/{item_id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/coletas/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "coletas",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT /coletas/{item_id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/coletas/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "coletas",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_loja\": 1,\n  \"preco\": 199.9\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /coletas/{item_id}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/coletas/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "coletas",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "usuarios",
+      "item": [
+        {
+          "name": "GET /usuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/usuarios",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /usuarios",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/usuarios",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Exemplo\",\n  \"email\": \"novo@exemplo.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /usuarios/{item_id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/usuarios/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "usuarios",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT /usuarios/{item_id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/usuarios/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "usuarios",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Exemplo\",\n  \"email\": \"novo@exemplo.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /usuarios/{item_id}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/usuarios/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "usuarios",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "builds",
+      "item": [
+        {
+          "name": "GET /builds",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/builds",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "builds"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /builds",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/builds",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "builds"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Exemplo\",\n  \"id_usuario\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /builds/{item_id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/builds/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "builds",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT /builds/{item_id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/builds/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "builds",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Exemplo\",\n  \"id_usuario\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /builds/{item_id}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/builds/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "builds",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "compatibilidades",
+      "item": [
+        {
+          "name": "GET /compatibilidades",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/compatibilidades",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "compatibilidades"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /compatibilidades",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/compatibilidades",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "compatibilidades"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_produto\": 1,\n  \"id_plataforma\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /compatibilidades/{id_produto}/{id_plataforma}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/compatibilidades/1/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "compatibilidades",
+                "1",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT /compatibilidades/{id_produto}/{id_plataforma}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/compatibilidades/1/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "compatibilidades",
+                "1",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_plataforma\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /compatibilidades/{id_produto}/{id_plataforma}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/compatibilidades/1/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "compatibilidades",
+                "1",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "itens-build",
+      "item": [
+        {
+          "name": "GET /itens-build",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/itens-build",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "itens-build"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /itens-build",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/itens-build",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "itens-build"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_build\": 1,\n  \"id_produto\": 1,\n  \"quantidade\": 2\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /itens-build/{id_build}/{id_produto}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/itens-build/1/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "itens-build",
+                "1",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT /itens-build/{id_build}/{id_produto}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/itens-build/1/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "itens-build",
+                "1",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantidade\": 2\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /itens-build/{id_build}/{id_produto}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/itens-build/1/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "itens-build",
+                "1",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "relatorios",
+      "item": [
+        {
+          "name": "GET /relatorios/catalogo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/relatorios/catalogo",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "relatorios",
+                "catalogo"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /relatorios/builds-periodo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/relatorios/builds-periodo?inicio=2026-10-01&fim=2026-11-30",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "relatorios",
+                "builds-periodo"
+              ],
+              "query": [
+                {
+                  "key": "inicio",
+                  "value": "2026-10-01"
+                },
+                {
+                  "key": "fim",
+                  "value": "2026-11-30"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /relatorios/build/{id_build}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/relatorios/build/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "relatorios",
+                "build",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /relatorios/compatibilidade-builds",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/relatorios/compatibilidade-builds",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "relatorios",
+                "compatibilidade-builds"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /relatorios/compativeis/{socket}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/relatorios/compativeis/AM4",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "relatorios",
+                "compativeis",
+                "AM4"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /relatorios/historico-precos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/relatorios/historico-precos?dias=90",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "relatorios",
+                "historico-precos"
+              ],
+              "query": [
+                {
+                  "key": "dias",
+                  "value": "90"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /relatorios/marcas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/relatorios/marcas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "relatorios",
+                "marcas"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "inicio",
+      "item": [
+        {
+          "name": "GET /",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": []
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

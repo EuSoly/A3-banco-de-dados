@@ -2,11 +2,14 @@
 -- Projeto A3 — Banco de Dados — "Montagem de PC"
 -- DDL (Data Definition Language)
 -- Banco: PostgreSQL (Supabase)
+-- Ordem de execução: schema.sql -> seed.sql -> consultas.sql
 -- =========================================================
--- Para recriar do zero, descomente o DROP abaixo:
--- DROP TABLE IF EXISTS tb_item_build, tb_build, tb_usuario, tb_coleta, tb_loja,
---   tb_compatibilidade, tb_plataforma, tb_placa_de_video, tb_processador,
---   tb_memoria_ram, tb_produto, tb_categoria, tb_marca CASCADE;
+
+-- Recria o banco do zero: apaga as tabelas antigas (se existirem).
+-- ATENÇÃO: isso apaga todos os dados das tabelas abaixo.
+DROP TABLE IF EXISTS tb_item_build, tb_build, tb_usuario, tb_coleta, tb_loja,
+  tb_compatibilidade, tb_plataforma, tb_fonte, tb_placa_de_video, tb_processador,
+  tb_memoria_ram, tb_produto, tb_categoria, tb_marca CASCADE;
 
 -- Marcas de componentes (Kingston, AMD, NVIDIA, ...)
 CREATE TABLE tb_marca (
@@ -24,7 +27,7 @@ CREATE TABLE tb_categoria (
 CREATE TABLE tb_produto (
   id_produto   SERIAL PRIMARY KEY,
   nome         VARCHAR(255) NOT NULL,
-  preco        NUMERIC(10,2),
+  preco        NUMERIC(10,2) CHECK (preco >= 0),
   link         VARCHAR(500) UNIQUE,                 -- chave natural (idempotência da ingestão)
   origem       VARCHAR(10) NOT NULL DEFAULT 'ficticio'
                CHECK (origem IN ('scraping','ficticio')),
@@ -56,6 +59,13 @@ CREATE TABLE tb_placa_de_video (
   tdp_watts  INT
 );
 
+-- Fonte: guarda a potência, usada na regra de compatibilidade de energia.
+CREATE TABLE tb_fonte (
+  id_produto     INT PRIMARY KEY REFERENCES tb_produto(id_produto) ON DELETE CASCADE,
+  potencia_watts INT NOT NULL CHECK (potencia_watts > 0),
+  certificacao   VARCHAR(30)
+);
+
 -- ---- Compatibilidade (N–N) ----
 CREATE TABLE tb_plataforma (
   id_plataforma SERIAL PRIMARY KEY,
@@ -81,7 +91,7 @@ CREATE TABLE tb_coleta (
   id_coleta   SERIAL PRIMARY KEY,
   id_produto  INT NOT NULL REFERENCES tb_produto(id_produto) ON DELETE CASCADE,
   id_loja     INT NOT NULL REFERENCES tb_loja(id_loja),
-  preco       NUMERIC(10,2) NOT NULL,
+  preco       NUMERIC(10,2) NOT NULL CHECK (preco >= 0),
   coletado_em TIMESTAMP NOT NULL DEFAULT now()
 );
 
@@ -106,17 +116,24 @@ CREATE TABLE tb_item_build (
   PRIMARY KEY (id_build, id_produto)                  -- PK composta: par único
 );
 
--- Demonstração de ALTER TABLE (exigido no PDF): coluna de status lógico
+-- ---- ALTER TABLE ----
+-- 1) Coluna de status lógico: em vez de apagar um produto, marcamos ativo = false.
 ALTER TABLE tb_produto ADD COLUMN ativo BOOLEAN NOT NULL DEFAULT true;
+
+-- 2) Consumo do processador, usado no cálculo da fonte recomendada.
+ALTER TABLE tb_processador ADD COLUMN tdp_watts INT;
 
 -- Índices para consultas/relatórios frequentes
 CREATE INDEX idx_produto_categoria ON tb_produto(id_categoria);
 CREATE INDEX idx_coleta_produto    ON tb_coleta(id_produto);
+CREATE INDEX idx_item_build_produto ON tb_item_build(id_produto);
 
 -- =========================================================
 -- Segurança: Row Level Security (RLS)
--- Habilitado em todas as tabelas. As policies por usuário
--- serão criadas junto com o login (fase de autenticação).
+-- Ligado em todas as tabelas, sem policies: ninguém de fora
+-- (chave pública do Supabase) lê ou altera nada direto.
+-- Todo acesso passa pela nossa API, que conecta como dona
+-- das tabelas e por isso não é bloqueada pelo RLS.
 -- =========================================================
 ALTER TABLE tb_marca            ENABLE ROW LEVEL SECURITY;
 ALTER TABLE tb_categoria        ENABLE ROW LEVEL SECURITY;
@@ -124,6 +141,7 @@ ALTER TABLE tb_produto          ENABLE ROW LEVEL SECURITY;
 ALTER TABLE tb_memoria_ram      ENABLE ROW LEVEL SECURITY;
 ALTER TABLE tb_processador      ENABLE ROW LEVEL SECURITY;
 ALTER TABLE tb_placa_de_video   ENABLE ROW LEVEL SECURITY;
+ALTER TABLE tb_fonte            ENABLE ROW LEVEL SECURITY;
 ALTER TABLE tb_plataforma       ENABLE ROW LEVEL SECURITY;
 ALTER TABLE tb_compatibilidade  ENABLE ROW LEVEL SECURITY;
 ALTER TABLE tb_loja             ENABLE ROW LEVEL SECURITY;
