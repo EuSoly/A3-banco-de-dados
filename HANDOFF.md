@@ -9,7 +9,7 @@ e validar banco + API + site de ponta a ponta.
 
 Tudo validado no dia 29/11. O que falta é **entregar**:
 
-1. **PowerPoint** da apresentação (exigido no enunciado).
+1. ✅ **PowerPoint**: `Apresentacao_A3_Monte_seu_PC.pptx` (13 slides, com notas do apresentador). Revisar e ajustar com a voz do grupo.
 2. **Enviar no Classroom** (prazo 29/11 23:59 — só 1 integrante envia): relatório `.docx`,
    `database/script_completo.sql`, collection `docs/A3-Montagem-de-PC.postman_collection.json`,
    código-fonte (`api/`, `site/`, `tests/`, `database/`) e o PowerPoint. **Nunca** incluir o `.env`.
