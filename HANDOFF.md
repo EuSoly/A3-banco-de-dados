@@ -3,6 +3,27 @@
 Documento de retomada. Resume o que está pronto, o que falta e como rodar.
 Atualizado ao fim da sessão de scaffolding da API.
 
+---
+
+## ⭐ COMECE AQUI (próxima tarefa, uma só)
+
+**O objetivo imediato é RODAR E VALIDAR A API** (`api/`), nada além disso:
+
+```powershell
+py -m pip install -r requirements.txt
+# criar o .env com DATABASE_URL (use .env.example como molde)
+py -m uvicorn api.main:app --reload   # abrir http://localhost:8000/docs
+py -m pytest -v
+```
+
+**NÃO** trabalhar no site React agora. O site (`site/`) é responsabilidade do **Bernardo**,
+é React+Vite, **está só na máquina dele** (não existe neste repositório) e virá depois numa
+branch. Ignore qualquer menção a `site/` no README até a API estar validada.
+
+Ordem das pendências está na §4. Faça a #1 (rodar a API) primeiro.
+
+---
+
 ## 1. O que já está PRONTO (no repositório)
 
 | Camada | Arquivo(s) | Status |
