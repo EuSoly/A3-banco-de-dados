@@ -1,0 +1,30 @@
+export const categorias = [
+  { id: 'cpu',           nome: 'Processador', dica: 'Fica embaixo do cooler: clique no cooler para escolher.' },
+  { id: 'placa',         nome: 'Placa-mãe' },
+  { id: 'ram',           nome: 'Memória RAM' },
+  { id: 'gpu',           nome: 'Placa de vídeo' },
+  { id: 'armazenamento', nome: 'Armazenamento' },
+  { id: 'fonte',         nome: 'Fonte' },
+  { id: 'gabinete',      nome: 'Gabinete' },
+]
+
+export const produtos = [
+  { id: 1,  categoria: 'cpu',           marca: 'AMD',       nome: 'Processador AMD Ryzen 5 5600',                 preco: 899.90,  soquete: 'AM4',     consumo: 65 },
+  { id: 2,  categoria: 'cpu',           marca: 'AMD',       nome: 'Processador AMD Ryzen 7 7700',                 preco: 1599.90, soquete: 'AM5',     consumo: 65 },
+  { id: 3,  categoria: 'cpu',           marca: 'Intel',     nome: 'Processador Intel Core i5-12400F',               preco: 999.90,  soquete: 'LGA1700', consumo: 65 },
+  { id: 4,  categoria: 'placa',         marca: 'Gigabyte',  nome: 'Placa Mãe Gigabyte B550M AM4',                    preco: 749.90,  soquete: 'AM4',     memoria: 'DDR4' },
+  { id: 5,  categoria: 'placa',         marca: 'Gigabyte',  nome: 'Placa Mãe Gigabyte B650M AM5',                    preco: 1199.90, soquete: 'AM5',     memoria: 'DDR5' },
+  { id: 6,  categoria: 'placa',         marca: 'ASUS',      nome: 'Placa Mãe ASUS Prime B760M-A',                preco: 899.90,  soquete: 'LGA1700', memoria: 'DDR5' },
+  { id: 7,  categoria: 'ram',           marca: 'Kingston',  nome: 'Memória RAM Kingston Fury 16GB DDR4 3200MHz',       preco: 279.90,  memoria: 'DDR4' },
+  { id: 8,  categoria: 'ram',           marca: 'Corsair',   nome: 'Memória RAM Corsair Vengeance 16GB DDR5 5600MHz',  preco: 429.90,  memoria: 'DDR5' },
+  { id: 9,  categoria: 'gpu',           marca: 'NVIDIA',    nome: 'Placa de Vídeo NVIDIA RTX 4060',                     preco: 2659.99, consumo: 115 },
+  { id: 10, categoria: 'gpu',           marca: 'NVIDIA',    nome: 'Placa de Vídeo NVIDIA RTX 4070',                     preco: 4299.90, consumo: 200 },
+  { id: 11, categoria: 'gpu',           marca: 'AMD',       nome: 'Placa de Vídeo AMD Radeon RX 7600',               preco: 1899.90, consumo: 165 },
+  { id: 12, categoria: 'armazenamento', marca: 'Kingston',  nome: 'SSD Kingston NV2 1TB NVMe',             preco: 399.90 },
+  { id: 13, categoria: 'armazenamento', marca: 'Samsung',   nome: 'SSD Samsung 990 EVO 1TB NVMe',         preco: 599.90 },
+  { id: 14, categoria: 'fonte',         marca: 'C3Tech',    nome: 'Fonte C3Tech PS-400 400W',                  preco: 199.90,  potencia: 400 },
+  { id: 15, categoria: 'fonte',         marca: 'Corsair',   nome: 'Fonte Corsair CV650 650W 80 Plus Bronze',    preco: 449.90,  potencia: 650 },
+  { id: 16, categoria: 'fonte',         marca: 'MSI',       nome: 'Fonte MSI MAG A750GL 750W 80 Plus Gold', preco: 699.90,  potencia: 750 },
+  { id: 17, categoria: 'gabinete',      marca: 'Rise Mode', nome: 'Gabinete Rise Mode Galaxy Glass',                 preco: 299.90 },
+  { id: 18, categoria: 'gabinete',      marca: 'Lian Li',   nome: 'Gabinete Lian Li Lancool 216',                  preco: 799.90 },
+]
